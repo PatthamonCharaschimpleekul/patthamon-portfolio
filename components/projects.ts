@@ -177,7 +177,7 @@ export const projects: Project[] = [
     slug: "ampai",
     group: "research",
     meta: "PHYSICS-INFORMED ML · SEP–NOV 2026",
-    status: "Submitted · AI2ASE @ AAAI-27",
+    status: "Under review · IEEE OCEANS 2027",
     statusAccent: true,
     title: "AMPAI: Auditing Mismatched Priors and Inputs in Physics-Informed Inversion",
     cardText:
@@ -190,7 +190,7 @@ export const projects: Project[] = [
       "Synthetic twins are the standard test of whether a physics-informed neural network (PINN) can recover a quantity that is never observed. I showed that a common shortcut in building them — computing the forcing from the truth’s own balance — roughly doubles the apparent benefit of a physical constraint, then measured what remains once it is removed.",
     mascot: { pose: "angry", line: "The benchmark leaked the answer!" },
     facts: [
-      { label: "STATUS", value: "Submitted to AI2ASE @ AAAI-27 (15 Nov 2026)" },
+      { label: "STATUS", value: "Submitted to IEEE OCEANS 2027 (under review)" },
       { label: "TIMELINE", value: "Sep – Nov 2026" },
       { label: "TRAININGS", value: "1,440 twin · 120 leak test · 720 leak-free · 80 Ian" },
       { label: "VALIDATION", value: "Hurricane Ian (2022), 4 NDBC buoys" },

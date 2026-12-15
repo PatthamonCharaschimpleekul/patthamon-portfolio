@@ -5,7 +5,7 @@ import { defaultLinks, profile, type SiteLinks } from "./site";
 const stats = [
   { num: "02", label: "degrees in parallel" },
   { num: "08", label: "AI-agent features shipped at SCG" },
-  { num: "02", label: "papers submitted (ICAIIC 2027, AAAI-27 workshop)" },
+  { num: "02", label: "papers under review (ICAIIC 2027, IEEE OCEANS 2027)" },
   { num: "02", label: "pending petty patents" },
 ];
 
