@@ -128,7 +128,7 @@ export default function Home({ links = defaultLinks }: { links?: SiteLinks }) {
                 <h3 className="exp-role">Data &amp; AI Intern</h3>
                 <span className="exp-company">SCG Chemicals</span>
               </div>
-              <span className="exp-dates">Jul 2026 – Oct 2026</span>
+              <span className="exp-dates">Jul 2026 – Aug 2026</span>
             </div>
             <div className="exp-block">
               <h4>
