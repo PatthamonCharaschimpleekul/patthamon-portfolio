@@ -23,5 +23,6 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/patthamon-charaschimpleekul-3936033b6/",
   frbRepo:
     "https://github.com/PatthamonCharaschimpleekul/AI-Detection-of-Gravitationally-Lensed-Fast-Radio-Bursts",
+  pyhealthPr: "https://github.com/sunlabuiuc/PyHealth/pull/1873",
   bioLogisticsApp: "https://intelligent-bio-logistics-ecosystem.streamlit.app",
 };

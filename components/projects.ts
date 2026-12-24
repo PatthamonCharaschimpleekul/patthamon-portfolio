@@ -24,7 +24,6 @@ export type Project = {
   // detail page
   kicker: string;
   summary: string;
-  mascot: { pose: string; line: string };
   facts: { label: string; value: string }[];
   links?: { label: string; href: string }[];
   tags: string[];
@@ -45,10 +44,9 @@ export const projects: Project[] = [
     metric: "+0.226 recall",
     metricNote: "over the best baseline at 1% false positives",
     card: { file: "frb-card.png", alt: "Real CHIME bursts next to their simulated lensed copies" },
-    kicker: "CASE STUDY · ASTROPHYSICS × DEEP LEARNING",
+    kicker: "RESEARCH · ASTROPHYSICS × DEEP LEARNING",
     summary:
       "A fast radio burst lensed by a foreground galaxy reaches Earth twice, days to months apart, and the two copies differ only by propagation effects. Many FRBs also repeat on their own, so a second, similar burst is ambiguous. I built a benchmark and a Siamese network that recognises lensed copies among the bursts of repeating sources.",
-    mascot: { pose: "surprised", line: "Same burst… seen twice?!" },
     facts: [
       { label: "STATUS", value: "Submitted to ICAIIC 2027" },
       { label: "TIMELINE", value: "Nov 2026" },
@@ -65,7 +63,7 @@ export const projects: Project[] = [
     sections: [
       {
         kind: "figure",
-        heading: "The idea",
+        heading: "Concept",
         figure: {
           file: "frb-concept.png",
           alt: "Diagram of a repeating FRB lensed by a galaxy, and a timeline of when a transit telescope records each copy",
@@ -75,8 +73,8 @@ export const projects: Project[] = [
       },
       {
         kind: "text",
-        heading: "Why it matters",
-        lead: "Lensed repeating FRBs are one of the cleanest future routes to the Hubble constant — but only once they can be found.",
+        heading: "Motivation",
+        lead: "Lensed repeating FRBs are a promising future route to measuring the Hubble constant, provided they can be detected reliably.",
         paragraphs: [
           "A lensed copy is the same emission event seen twice; an intrinsic repeat is a new event from the same source. Gravity does not distort the burst, but each image crosses different gas in the lens galaxy, so it picks up slightly different scattering, scintillation and dispersion.",
           "No confirmed lensed FRB exists yet, so there are no real positive examples to train on. The task is pairwise verification with three hard parts: positives must be simulated honestly, the negatives include impostors that share a propagation imprint, and decisions must hold at a 1% false-positive rate.",
@@ -129,7 +127,7 @@ export const projects: Project[] = [
       },
       {
         kind: "figure",
-        heading: "The model",
+        heading: "Model architecture",
         figure: {
           file: "frb-arch.png",
           alt: "Architecture diagram: two bursts pass through a shared encoder, a correlation layer, soft alignment and fusion into four output scores",
@@ -139,7 +137,7 @@ export const projects: Project[] = [
       },
       {
         kind: "figure",
-        heading: "What the classes look like",
+        heading: "Example pairs",
         figure: {
           file: "frb-examples.png",
           alt: "Four pairs of dynamic spectra: lensed, repeat, impostor and unrelated",
@@ -185,10 +183,9 @@ export const projects: Project[] = [
     metric: "2,360 PINN runs",
     metricNote: "pre-registered, frozen seeds",
     card: { file: "ampai-card.png", alt: "Heat map of the true wave-breaking dissipation field over range and time" },
-    kicker: "CASE STUDY · PHYSICS-INFORMED MACHINE LEARNING",
+    kicker: "RESEARCH · PHYSICS-INFORMED MACHINE LEARNING",
     summary:
       "Synthetic twins are the standard test of whether a physics-informed neural network (PINN) can recover a quantity that is never observed. I showed that a common shortcut in building them — computing the forcing from the truth’s own balance — roughly doubles the apparent benefit of a physical constraint, then measured what remains once it is removed.",
-    mascot: { pose: "angry", line: "The benchmark leaked the answer!" },
     facts: [
       { label: "STATUS", value: "Submitted to IEEE OCEANS 2027 (under review)" },
       { label: "TIMELINE", value: "Sep – Nov 2026" },
@@ -199,8 +196,8 @@ export const projects: Project[] = [
     sections: [
       {
         kind: "text",
-        heading: "The question",
-        lead: "Does adding physics to a neural network really help — or does the benchmark leak the answer?",
+        heading: "Research question",
+        lead: "Does a physical constraint genuinely improve a neural network, or does the benchmark leak information about the answer?",
         paragraphs: [
           "The target is wave-breaking dissipation S_ds in the bulk wave-energy balance, reconstructed from sparse buoy wave heights. It is never measured directly, so the only way to score a model is a synthetic twin where the truth is known.",
           "The physical prior is an entropy-production closure, which turns out to be algebraically the Craig–Banner breaking-flux scale. The question is how much this prior really helps when it is not exactly right.",
@@ -218,7 +215,7 @@ export const projects: Project[] = [
       },
       {
         kind: "figure",
-        heading: "The network",
+        heading: "Network architecture",
         figure: {
           file: "ampai-architecture.png",
           alt: "Network diagram: Fourier features into an MLP with two heads, trained on energy balance, buoy data and an entropy term",
@@ -228,7 +225,7 @@ export const projects: Project[] = [
       },
       {
         kind: "text",
-        heading: "How the leak was found",
+        heading: "Identifying the leak",
         paragraphs: [
           "The first pre-registered twin looked like a clear win: the closure cut dissipation error by 68% at 31% mismatch, in 50 of 50 paired ensembles. A code audit then showed that this twin built the growth term from the truth’s own energy balance — so the forcing already carried the true dissipation.",
           "A leak test made the forcing agree with the closure instead. The constrained network then simply returned the closure’s own error, and an apparent truth-free warning signal disappeared. A leak-free twin, with wind input computed on the network’s own wave field, measured the real benefit.",
@@ -236,7 +233,7 @@ export const projects: Project[] = [
       },
       {
         kind: "figure",
-        heading: "Benefit vs mismatch",
+        heading: "Benefit versus closure mismatch",
         figure: {
           file: "ampai-dose.png",
           alt: "Scatter plots of paired gain against closure mismatch for dissipation, extrapolation, wave height and buoy misfit",
@@ -258,7 +255,7 @@ export const projects: Project[] = [
       },
       {
         kind: "figure",
-        heading: "Leak test and real storm",
+        heading: "Leak test and hurricane validation",
         figure: {
           file: "ampai-leakfree.png",
           alt: "Three panels: leak test bar chart, leak-free twin gain curves, and Hurricane Ian held-out buoy errors",
@@ -285,21 +282,20 @@ export const projects: Project[] = [
   {
     slug: "ocean-eddies",
     group: "research",
-    meta: "OCEAN FORECASTING · NOV 2026 –",
-    status: "Manuscript in prep · AGU",
+    meta: "OCEAN FORECASTING · NOV–DEC 2026",
+    status: "Completed · manuscript in preparation",
     title: "Subsurface Eddy Structure in AI vs Physics-Based Ocean Forecasts",
     cardText:
       "Benchmarking GLO12, WenHai, XiHe, GLONET and LangYa inside satellite-detected Kuroshio eddies at 1–10 day leads, with Argo floats as ground truth.",
     metric: "6,074 Argo profiles",
     metricNote: "as ground truth",
     card: { file: "eddy-card.png", alt: "Temperature cross-sections of one cyclone from Argo floats and three forecast systems" },
-    kicker: "CASE STUDY · AI WEATHER MODELS FOR THE OCEAN",
+    kicker: "RESEARCH · AI WEATHER MODELS FOR THE OCEAN",
     summary:
       "AI ocean forecasts are judged mostly at the surface. I test how well they reproduce what happens below it: the 0–500 m structure of mesoscale eddies in the Kuroshio Extension, over 1–10 day leads, against real Argo float profiles.",
-    mascot: { pose: "curious", line: "What’s under the surface?" },
     facts: [
-      { label: "STATUS", value: "Manuscript in preparation (AGU journal)" },
-      { label: "TIMELINE", value: "Nov 2026 – present" },
+      { label: "STATUS", value: "Completed; manuscript in preparation" },
+      { label: "TIMELINE", value: "November – December 2026" },
       { label: "REGION", value: "Kuroshio Extension, 25–45°N, 130–170°E" },
       { label: "RUNS", value: "52 weekly forecast runs of 2024 per system" },
     ],
@@ -307,15 +303,15 @@ export const projects: Project[] = [
     sections: [
       {
         kind: "text",
-        heading: "Why eddies",
-        lead: "Eddies carry heat below the surface. A forecast can look good at the top and still get the inside wrong.",
+        heading: "Motivation",
+        lead: "Mesoscale eddies transport heat below the surface; a forecast may score well at the surface yet misrepresent an eddy’s interior.",
         paragraphs: [
           "AI ocean models (WenHai, XiHe, GLONET, LangYa) are mostly scored on surface and gridded fields. This project compares them with the physics-based GLO12 and asks whether their eddies have the right strength and depth underneath, using the only direct truth available: Argo floats that happened to drift through an eddy.",
         ],
       },
       {
         kind: "figure",
-        heading: "The data",
+        heading: "Data",
         figure: {
           file: "eddy-map.png",
           alt: "Map of the Kuroshio Extension with Argo profiles coloured by whether they fall inside anticyclones, cyclones or outside eddies",
@@ -336,7 +332,7 @@ export const projects: Project[] = [
       },
       {
         kind: "figure",
-        heading: "One eddy, five forecasts",
+        heading: "Case example",
         figure: {
           file: "eddy-section.png",
           alt: "Temperature cross-sections through an observed cyclone from Argo floats, four forecast systems and persistence",
@@ -354,7 +350,7 @@ export const projects: Project[] = [
       },
       {
         kind: "results",
-        heading: "Findings so far (2024, temperature)",
+        heading: "Findings (2024, temperature)",
         tiles: [
           { value: "0.74", label: "XiHe cyclone strength — too weak vs GLO12 and persistence (p < 0.01)" },
           { value: "55–60%", label: "In-eddy cases where WenHai beats persistence" },
@@ -377,7 +373,7 @@ export const projects: Project[] = [
       },
       {
         kind: "figure",
-        heading: "Who beats persistence?",
+        heading: "Comparison with persistence",
         figure: {
           file: "eddy-winrate.png",
           alt: "Heat map of win rates against persistence for five forecast systems, by eddy type and lead time",
@@ -386,11 +382,11 @@ export const projects: Project[] = [
       },
       {
         kind: "text",
-        heading: "Next",
+        heading: "Future work",
         bullets: [
-          "Replicate on 2023 and 2025 (about 28 GB of forecasts per year).",
-          "Add salinity — a first pilot on the steric runs is done.",
-          "Write the manuscript for an AGU journal (GRL or JGR: Oceans).",
+          "Replication on the 2023 and 2025 forecast years.",
+          "Extension of the evaluation from temperature to salinity.",
+          "Preparation of the manuscript for journal submission.",
         ],
       },
     ],
@@ -409,10 +405,9 @@ export const projects: Project[] = [
     metric: "98.01% capture",
     metricNote: "at a 5.46 Pa pressure drop",
     card: { file: "palf-card.png", alt: "3D render of the AI-optimized pleated PALF filter media" },
-    kicker: "CASE STUDY · MATERIALS × ML OPTIMIZATION",
+    kicker: "RESEARCH · MATERIALS × ML OPTIMIZATION",
     summary:
-      "BioLock-PM turns ordinary air-conditioner outdoor units into a city-wide air-purification network. A filter made from pineapple leaf fiber (PALF) and a natural binder captures PM2.5, and used filters are locked into cement-based bricks instead of going back into the air.",
-    mascot: { pose: "happy", line: "Pineapple leaves vs PM2.5!" },
+      "BioLock-PM proposes turning ordinary air-conditioner outdoor units into a distributed urban air-purification network. A filter made from pineapple leaf fiber (PALF) and a natural binder captures PM2.5, and used filters are locked into cement-based bricks instead of going back into the air.",
     facts: [
       { label: "STATUS", value: "Petty patent pending (no. 2603002204)" },
       { label: "COPYRIGHT", value: "No. 480525" },
@@ -423,7 +418,7 @@ export const projects: Project[] = [
     sections: [
       {
         kind: "text",
-        heading: "The problem",
+        heading: "Problem statement",
         lead: "Standard HEPA filters are synthetic plastic, and their air resistance makes AC compressors work harder.",
         paragraphs: [
           "The design had to capture fine particles while keeping pressure drop far below the 50 Pa compressor-safety threshold — using agricultural waste instead of plastic, and costing almost nothing per unit.",
@@ -436,7 +431,7 @@ export const projects: Project[] = [
       },
       {
         kind: "figure",
-        heading: "The pleated panel",
+        heading: "Pleated panel design",
         figure: {
           file: "palf-card.png",
           alt: "3D render of the pleated filter media",
@@ -465,7 +460,7 @@ export const projects: Project[] = [
       },
       {
         kind: "figure",
-        heading: "How good is the surrogate?",
+        heading: "Surrogate accuracy",
         figure: {
           file: "palf-pred.png",
           alt: "Predicted versus actual pressure drop and capture efficiency, with residual plots",
@@ -505,10 +500,9 @@ export const projects: Project[] = [
     metric: "0.643 AUROC",
     metricNote: "on unseen drugs",
     card: { file: "twin-card.png", alt: "Bar chart: graph plus patient model 0.643, gradient boosting 0.625, patient features only 0.583", fit: "contain" },
-    kicker: "CASE STUDY · GRAPH MACHINE LEARNING FOR HEALTH",
+    kicker: "RESEARCH · GRAPH MACHINE LEARNING FOR HEALTH",
     summary:
       "The organ-level consequences of a prescription may depend on the patient. Given a drug and basic patient attributes, I predict which of eight organ systems appear in an FDA adverse-event report, and test whether a mechanism graph adds anything beyond drug identity, chemical structure and patient data.",
-    mascot: { pose: "worried", line: "Research only — not for treatment!" },
     facts: [
       { label: "STATUS", value: "Paper in progress" },
       { label: "DATA", value: "309,424 FDA FAERS reports (2025), 1,167 drugs" },
@@ -519,8 +513,8 @@ export const projects: Project[] = [
     sections: [
       {
         kind: "text",
-        heading: "The question",
-        lead: "Does knowing how a drug works help predict where it will cause harm — for a drug the model has never seen?",
+        heading: "Research question",
+        lead: "Does knowledge of a drug’s mechanism improve prediction of organ-level adverse events for drugs the model has never seen?",
         paragraphs: [
           "Each FAERS report is turned into eight labels (liver, heart, nervous, kidney, lung, gastrointestinal, skin, blood). The model sees the drug, the patient’s basic attributes and a heterogeneous graph linking drugs to their target genes and genes to organ-level diseases.",
           "To be honest about novelty, models are tested on three splits that get harder: later reports for known drugs, drugs held out entirely, and whole therapeutic classes held out.",
@@ -547,7 +541,7 @@ export const projects: Project[] = [
       },
       {
         kind: "results",
-        heading: "What I found",
+        heading: "Findings",
         tiles: [
           { value: "+0.018", label: "AUROC over gradient boosting on unseen drugs (95% CI 0.011–0.024)" },
           { value: "+0.060", label: "AUROC over patient features alone on unseen drugs (95% CI 0.049–0.067)" },
@@ -562,7 +556,7 @@ export const projects: Project[] = [
       },
       {
         kind: "figure",
-        heading: "Per organ",
+        heading: "Per-organ performance",
         figure: {
           file: "twin-organs.png",
           alt: "Bar chart of AUROC per organ system on unseen drugs for gradient boosting and the graph model",
@@ -571,7 +565,7 @@ export const projects: Project[] = [
       },
       {
         kind: "text",
-        heading: "The demo and its limits",
+        heading: "Demonstrator and limitations",
         paragraphs: [
           "An interactive Streamlit pipeline runs the graph end to end, and a WebGL / Three.js 3D patient dashboard shows multi-organ risk alerts.",
           "Ranking patients who take the same drug stays at 0.56–0.59 AUROC. This is a research prototype: the results do not support individual clinical use.",
@@ -585,17 +579,16 @@ export const projects: Project[] = [
     slug: "pc-town",
     group: "build",
     meta: "DESKTOP APP · PYTHON + CANVAS",
-    status: "Side project",
+    status: "Personal project",
     title: "PC Town",
     cardText:
-      "Watch your computer come alive as a tiny pixel-art RPG town: the busiest processes walk the streets, and the HUD shows real CPU, RAM, disk, network and battery.",
+      "A desktop system monitor that presents running processes as a pixel-art town, with live CPU, memory, disk, network and battery readings.",
     metric: "1 Python file",
     metricNote: "server + game, zero RAM when closed",
     card: { file: "pctown-card.png", alt: "Pixel-art town where each house and character is a running process" },
-    kicker: "BUILD · SYSTEM MONITOR AS A GAME",
+    kicker: "PROJECT · SYSTEMS VISUALISATION",
     summary:
-      "Task Manager is a wall of numbers. PC Town turns it into a little town: the six processes using the most CPU become characters who run faster the harder they work, each app type gets its own house, and factory smoke and visitors show disk and network traffic.",
-    mascot: { pose: "smug", line: "My laptop has residents now." },
+      "PC Town is a lightweight system monitor for Windows that replaces tables of numbers with an animated scene. The six most CPU-intensive processes appear as characters whose speed reflects their load, each application type has its own building, and disk and network activity are shown as smoke and visitors.",
     facts: [
       { label: "TYPE", value: "Desktop tool (Windows)" },
       { label: "STACK", value: "Python, psutil, Win32 via ctypes, HTML Canvas" },
@@ -606,7 +599,7 @@ export const projects: Project[] = [
     sections: [
       {
         kind: "figure",
-        heading: "Demo",
+        heading: "Demonstration",
         figure: {
           file: "pctown-demo.gif",
           alt: "Animated pixel-art town with characters walking between houses",
@@ -615,23 +608,23 @@ export const projects: Project[] = [
       },
       {
         kind: "text",
-        heading: "What it does",
+        heading: "Features",
         bullets: [
-          "6 characters = the 6 processes using the most CPU — busy ones run, idle ones fall asleep (zZz).",
+          "The six most CPU-intensive processes are shown as characters; busy processes run and idle ones rest.",
           "Houses look different by app type: browser (satellite dish), media (speaker), game (joystick roof), dev tool (chimney with a blinking light) or chat (envelope).",
           "Factory smoke shows disk activity; visitors walking across town show network traffic; the HUD shows real CPU, RAM, disk, network and battery.",
           "Click a house or character for a 30-second CPU graph, window title, role, parent process, uptime and full command line.",
-          "Pin a house so it stays, hide it, or kill the process — kill needs two confirmations.",
+          "Processes can be pinned, hidden or terminated; termination requires two confirmations.",
         ],
       },
       {
         kind: "steps",
-        heading: "How it works",
+        heading: "Implementation",
         steps: [
           { title: "Sampler thread", text: "psutil reads CPU, RAM, disk, network, battery and top processes once a second; window titles come from Win32 EnumWindows through ctypes, with no extra dependency." },
           { title: "Local server", text: "A ThreadingHTTPServer on 127.0.0.1 serves the game, a JSON status API, a heartbeat and pin/hide/kill endpoints; a single-instance lock stops it running twice." },
           { title: "Canvas game", text: "Pure HTML Canvas at 60 fps; values arrive at 1 Hz and are interpolated so characters move smoothly on any display scale." },
-          { title: "Heartbeat watchdog", text: "Close the browser tab and the server shuts itself down within about 5 seconds — no service, nothing in startup." },
+          { title: "Heartbeat watchdog", text: "When the browser tab is closed, the server shuts down within about five seconds; nothing runs as a background service." },
         ],
       },
       {

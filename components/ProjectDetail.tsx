@@ -84,16 +84,8 @@ export default function ProjectDetail({ project, links = defaultLinks }: { proje
       <Nav links={links} backLink />
 
       <section className="cs-hero">
-        <div className="cs-hero-top">
-          <div className="cs-hero-text">
-            <p className="kicker">{project.kicker}</p>
-            <h1 className="h1">{project.title}</h1>
-          </div>
-          <div className="mascot-say">
-            <span className="bubble">{project.mascot.line}</span>
-            <img src={links.asset(`${project.mascot.pose}.png`)} alt="" />
-          </div>
-        </div>
+        <p className="kicker">{project.kicker}</p>
+        <h1 className="h1">{project.title}</h1>
         <p className="lead" style={{ marginTop: 28, maxWidth: 820 }}>{project.summary}</p>
         <dl className="meta-grid">
           {project.facts.map((f) => (
@@ -125,7 +117,6 @@ export default function ProjectDetail({ project, links = defaultLinks }: { proje
       ))}
 
       <a href={links.project(next.slug)} className="next-card">
-        <img src={links.asset("peek.png")} alt="" className="next-peek" />
         <span>
           <span className="mono-label">NEXT PROJECT</span>
           <span className="title">{next.title}</span>
