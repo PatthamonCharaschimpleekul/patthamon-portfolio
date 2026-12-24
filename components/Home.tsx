@@ -178,7 +178,7 @@ export default function Home({ links = defaultLinks }: { links?: SiteLinks }) {
                 AILY Cowork <span>— an enterprise AI-agent desktop application extended from the open-source OpenWorker</span>
               </h4>
               <ul className="bullets">
-                <li>Delivered eight production AI-agent features in a full-stack desktop application (Python, React/TypeScript, Rust/Tauri).</li>
+                <li>Developed AI-agent features for a full-stack desktop application (Python, React/TypeScript, Rust/Tauri).</li>
                 <li>Developed an LLM knowledge graph, a multi-LLM debate mode, Office file export and a Thai-localised Windows release.</li>
               </ul>
             </div>
