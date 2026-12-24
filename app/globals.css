@@ -298,3 +298,26 @@ dl.skills dd { margin: 0; font-size: 15px; line-height: 1.65; color: var(--muted
   .stat { padding: 18px; }
   .stat-num { font-size: 32px; }
 }
+
+/* ---------- portrait + mascot (light touch) ---------- */
+.hero { align-items: center; }
+.portrait { flex: 1 1 340px; max-width: 420px; margin: 0 auto; position: relative; }
+.portrait > img:first-child { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; display: block; border-radius: 14px; border: 1px solid var(--line); }
+.portrait-mascot { position: absolute; left: -36px; bottom: -28px; width: 110px; height: auto; }
+.profile-strip { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 0 28px; padding: 6px 28px; margin-bottom: 16px; max-width: none; }
+.profile-strip .profile-row { border-bottom: 0; }
+.contact { position: relative; overflow: hidden; }
+.contact-mascot { position: absolute; right: 0; bottom: 0; width: 170px; height: auto; }
+@media (max-width: 900px) {
+  .profile-strip { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .profile-strip { grid-template-columns: 1fr; }
+  .profile-strip .profile-row { border-bottom: 1px solid var(--line); }
+  .profile-strip .profile-row:last-child { border-bottom: 0; }
+  .portrait-mascot { left: -8px; width: 84px; }
+  .contact-mascot { width: 100px; }
+  .contact { padding-bottom: 110px; }
+}
+.portrait { flex: 0 1 400px; }
+.portrait > img:first-child { aspect-ratio: auto; height: auto; }

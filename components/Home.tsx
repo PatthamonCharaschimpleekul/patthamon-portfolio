@@ -76,26 +76,31 @@ export default function Home({ links = defaultLinks }: { links?: SiteLinks }) {
           </div>
         </div>
 
-        <aside aria-label="Profile summary" className="profile-card">
-          <div className="profile-row">
-            <span className="mono-label">Education</span>
-            <p><strong>Bachelor of Intelligent Systems Science and Engineering</strong> (Artificial Intelligence)<br />Harbin Engineering University, 2024 – present</p>
-            <p><strong>B.Sc. Industrial Technology</strong> (Production Engineering Technology and Management)<br />Sukhothai Thammathirat Open University, 2024 – present</p>
-          </div>
-          <div className="profile-row">
-            <span className="mono-label">Recent experience</span>
-            <p>Data &amp; AI Intern, SCG Chemicals (July – August 2026)</p>
-          </div>
-          <div className="profile-row">
-            <span className="mono-label">Status</span>
-            <p>Seeking internships in software, data, machine learning or LLM engineering</p>
-          </div>
-          <div className="profile-row">
-            <span className="mono-label">Languages</span>
-            <p>Thai (native), English (intermediate), Chinese (HSK 4)</p>
-          </div>
-        </aside>
+        <figure className="portrait">
+          <img src={links.figure("portrait.jpg")} alt="Portrait of Patthamon Charaschimpleekul" />
+          <img src={links.asset("happy.png")} alt="" className="portrait-mascot" />
+        </figure>
       </section>
+
+      <aside aria-label="Profile summary" className="profile-card profile-strip">
+        <div className="profile-row">
+          <span className="mono-label">Education</span>
+          <p><strong>Bachelor of Intelligent Systems Science and Engineering</strong> (Artificial Intelligence)<br />Harbin Engineering University, 2024 – present</p>
+          <p><strong>B.Sc. Industrial Technology</strong> (Production Engineering Technology and Management)<br />Sukhothai Thammathirat Open University, 2024 – present</p>
+        </div>
+        <div className="profile-row">
+          <span className="mono-label">Recent experience</span>
+          <p>Data &amp; AI Intern, SCG Chemicals (July – August 2026)</p>
+        </div>
+        <div className="profile-row">
+          <span className="mono-label">Status</span>
+          <p>Seeking internships in software, data, machine learning or LLM engineering</p>
+        </div>
+        <div className="profile-row">
+          <span className="mono-label">Languages</span>
+          <p>Thai (native), English (intermediate), Chinese (HSK 4)</p>
+        </div>
+      </aside>
 
       <section aria-label="Summary" className="stats">
         {stats.map((s) => (
@@ -246,6 +251,7 @@ export default function Home({ links = defaultLinks }: { links?: SiteLinks }) {
           <a href={profile.linkedin} className="btn btn-primary">LinkedIn ↗</a>
           <a href={profile.github} className="btn btn-outline">GitHub ↗</a>
         </div>
+        <img src={links.asset("peek.png")} alt="" className="contact-mascot" />
       </section>
 
       <Footer links={links} />
