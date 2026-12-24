@@ -2,11 +2,36 @@ import { Footer, Nav } from "./Chrome";
 import { getProject, researchProjects, type Project } from "./projects";
 import { defaultLinks, profile, type SiteLinks } from "./site";
 
-const stats = [
-  { num: "2", label: "Bachelor’s degrees in progress" },
-  { num: "8", label: "Production AI-agent features delivered at SCG Chemicals" },
-  { num: "2", label: "Papers under review (ICAIIC 2027, IEEE OCEANS 2027)" },
-  { num: "2", label: "Petty patent applications pending" },
+type Highlight = { label: string; title: string; text: string; href: string; image?: { file: string; alt: string } };
+
+const highlights = (links: SiteLinks): Highlight[] => [
+  {
+    label: "Industry · SCG Chemicals",
+    title: "AI assistants built for real work",
+    text: "A desktop AI agent that can have several models debate a question and export the result as an Office document, and a search assistant that answers questions about company videos by pointing to the exact clip.",
+    href: "#experience",
+  },
+  {
+    label: "Astrophysics · ICAIIC 2027",
+    title: "Catching echoes from deep space",
+    text: "A neural network that recognises when the same radio flash from a distant galaxy reaches Earth twice, bent by the gravity of another galaxy on the way.",
+    href: links.project("frb-lensing"),
+    image: { file: "frb-card.png", alt: "Radio bursts and their lensed copies" },
+  },
+  {
+    label: "Scientific ML · IEEE OCEANS 2027",
+    title: "Testing whether physics really helps AI",
+    text: "Showed that a common shortcut in testing physics-informed AI makes the physics look about twice as useful as it is, using wave data from Hurricane Ian, and proposed a checklist to avoid it.",
+    href: links.project("ampai"),
+    image: { file: "ampai-card.png", alt: "Heat map of wave-breaking energy loss" },
+  },
+  {
+    label: "Materials · petty patent pending",
+    title: "Air filters from pineapple leaves",
+    text: "An air-conditioner filter made from pineapple-leaf fibre that traps 98% of fine dust (PM2.5) with almost no extra air resistance; used filters are pressed into bricks.",
+    href: links.project("biolock-pm"),
+    image: { file: "palf-card.png", alt: "3D model of the pleated filter" },
+  },
 ];
 
 const skills = [
@@ -102,12 +127,31 @@ export default function Home({ links = defaultLinks }: { links?: SiteLinks }) {
         </div>
       </aside>
 
-      <section aria-label="Summary" className="stats">
-        {stats.map((s) => (
-          <div key={s.label} className="stat">
-            <span className="stat-num">{s.num}</span>
-            <span className="stat-label">{s.label}</span>
-          </div>
+      <section aria-label="Highlights" className="highlights">
+        {highlights(links).map((h) => (
+          <a key={h.title} href={h.href} className="highlight">
+            <div className="highlight-art">
+              {h.image ? (
+                <img src={links.figure(h.image.file)} alt={h.image.alt} loading="lazy" />
+              ) : (
+                <svg viewBox="0 0 320 140" aria-hidden="true">
+                  <rect x="18" y="16" width="190" height="108" rx="10" fill="#fff" stroke="#d3cce3" />
+                  <rect x="34" y="32" width="120" height="14" rx="7" fill="#efeafb" />
+                  <rect x="58" y="56" width="134" height="30" rx="8" fill="#4b2fb8" />
+                  <rect x="70" y="66" width="80" height="4" rx="2" fill="#fff" opacity="0.85" />
+                  <rect x="70" y="74" width="56" height="4" rx="2" fill="#fff" opacity="0.6" />
+                  <rect x="34" y="96" width="70" height="12" rx="6" fill="#efeafb" />
+                  <rect x="222" y="40" width="82" height="58" rx="8" fill="#17122a" />
+                  <path d="M256 58 L256 80 L274 69 Z" fill="#fff" />
+                  <rect x="222" y="104" width="82" height="6" rx="3" fill="#d3cce3" />
+                  <rect x="222" y="104" width="34" height="6" rx="3" fill="#4b2fb8" />
+                </svg>
+              )}
+            </div>
+            <span className="mono-label">{h.label}</span>
+            <h3>{h.title}</h3>
+            <p>{h.text}</p>
+          </a>
         ))}
       </section>
 
